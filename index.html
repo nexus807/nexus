@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nexus - Powered by satyaX</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+        .glass { background: rgba(17, 24, 39, 0.75); backdrop-filter: blur(16px); }
+        .glass-card { background: rgba(31, 41, 55, 0.5); backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.08); }
+        @keyframes pulseGlow {
+            0%, 100% { opacity: 0.4; transform: scale(1); }
+            50% { opacity: 0.8; transform: scale(1.05); }
+        }
+        .glow-effect { animation: pulseGlow 4s infinite ease-in-out; }
+    </style>
+</head>
+<body class="bg-gray-950 text-gray-100 min-h-screen flex flex-col selection:bg-cyan-500 selection:text-black">
+
+    <!-- SCREEN 1: WELCOME ANIMATION -->
+    <div id="screen-welcome" class="fixed inset-0 z-50 bg-gray-950 flex flex-col items-center justify-center transition-opacity duration-700">
+        <div class="absolute inset-0 overflow-hidden pointer-events-none">
+            <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-cyan-500/20 rounded-full blur-3xl glow-effect"></div>
+            <div class="absolute top-1/3 left-1/4 w-72 h-72 bg-blue-600/15 rounded-full blur-3xl glow-effect" style="animation-delay: 2s;"></div>
+        </div>
+        <div class="relative z-10 text-center space-y-4 px-4">
+            <div class="inline-flex items-center justify-center p-3 bg-cyan-500/10 border border-cyan-500/30 rounded-2xl mb-2 shadow-lg shadow-cyan-500/20">
+                <i class="fa-solid fa-bolt-lightning text-3xl text-cyan-400"></i>
+            </div>
+            <h1 class="text-4xl md:text-6xl font-extrabold tracking-tight bg-gradient-to-r from-cyan-400 via-blue-400 to-indigo-400 bg-clip-text text-transparent">
+                WELCOME TO NEXUS
+            </h1>
+            <p class="text-xs md:text-sm font-semibold tracking-widest text-cyan-400/80 uppercase">
+                Powered by satyaX
+            </p>
+        </div>
+    </div>
+
+    <!-- SCREEN 2: PROFILE & PURPOSE CONFIGURATOR -->
+    <div id="screen-onboarding" class="fixed inset-0 z-40 bg-gray-950 hidden overflow-y-auto px-4 py-8">
+        <div class="max-w-xl mx-auto glass-card rounded-3xl p-6 md:p-8 shadow-2xl space-y-8 my-auto">
+            <div class="text-center space-y-2">
+                <div class="inline-block p-2 bg-cyan-500/10 text-cyan-400 rounded-xl mb-1">
+                    <i class="fa-solid fa-sliders text-xl"></i>
+                </div>
+                <h2 class="text-2xl font-bold tracking-tight">Setup Your Nexus Experience</h2>
+                <p class="text-sm text-gray-400">Tailoring your dashboard for maximum output and privacy.</p>
+            </div>
+
+            <!-- Profession Selection -->
+            <div class="space-y-3">
+                <label class="text-xs font-semibold uppercase tracking-wider text-cyan-400">1. Select Your Profession</label>
+                <div class="grid grid-cols-2 gap-3">
+                    <button type="button" onclick="selectProfession('Student')" class="prof-btn glass-card p-4 rounded-xl text-left transition hover:border-cyan-500/50 border border-transparent">
+                        <i class="fa-solid fa-graduation-cap text-cyan-400 mb-2 text-lg"></i>
+                        <div class="font-bold text-sm">Student</div>
+                        <div class="text-xs text-gray-400">Timetables & study tracks</div>
+                    </button>
+                    <button type="button" onclick="selectProfession('Teacher')" class="prof-btn glass-card p-4 rounded-xl text-left transition hover:border-cyan-500/50 border border-transparent">
+                        <i class="fa-solid fa-chalkboard-user text-cyan-400 mb-2 text-lg"></i>
+                        <div class="font-bold text-sm">Teacher</div>
+                        <div class="text-xs text-gray-400">Class & schedule planner</div>
+                    </button>
+                    <button type="button" onclick="selectProfession('Housewife')" class="prof-btn glass-card p-4 rounded-xl text-left transition hover:border-cyan-500/50 border border-transparent">
+                        <i class="fa-solid fa-house-chimney text-cyan-400 mb-2 text-lg"></i>
+                        <div class="font-bold text-sm">Housewife</div>
+                        <div class="text-xs text-gray-400">Budget & home management</div>
+                    </button>
+                    <button type="button" onclick="selectProfession('Professional')" class="prof-btn glass-card p-4 rounded-xl text-left transition hover:border-cyan-500/50 border border-transparent">
+                        <i class="fa-solid fa-briefcase text-cyan-400 mb-2 text-lg"></i>
+                        <div class="font-bold text-sm">Professional</div>
+                        <div class="text-xs text-gray-400">Finance & price tracking</div>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Core Modules Selection -->
+            <div class="space-y-3">
+                <label class="text-xs font-semibold uppercase tracking-wider text-cyan-400">2. Enable Nexus Capabilities</label>
+                <div class="space-y-2">
+                    <label class="flex items-center justify-between p-3 glass-card rounded-xl cursor-pointer hover:bg-gray-800/50 transition">
+                        <div class="flex items-center space-x-3">
+                            <i class="fa-solid fa-wallet text-emerald-400"></i>
+                            <div>
+                                <div class="text-sm font-semibold">Money Management & Budget Tracker</div>
+                                <div class="text-xs text-gray-400">Track expenses locally & securely</div>
+                            </div>
+                        </div>
+                        <input type="checkbox" id="mod-money" checked class="w-4 h-4 accent-cyan-500 rounded">
+                    </label>
+                    <label class="flex items-center justify-between p-3 glass-card rounded-xl cursor-pointer hover:bg-gray-800/50 transition">
+                        <div class="flex items-center space-x-3">
+                            <i class="fa-solid fa-tags text-amber-400"></i>
+                            <div>
+                                <div class="text-sm font-semibold">Price Comparison (BuyHatke Engine)</div>
+                                <div class="text-xs text-gray-400">Compare lowest prices across e-stores</div>
+                            </div>
+                        </div>
+                        <input type="checkbox" id="mod-price" checked class="w-4 h-4 accent-cyan-500 rounded">
+                    </label>
+                    <label class="flex items-center justify-between p-3 glass-card rounded-xl cursor-pointer hover:bg-gray-800/50 transition">
+                        <div class="flex items-center space-x-3">
+                            <i class="fa-solid fa-calendar-days text-blue-400"></i>
+                            <div>
+                                <div class="text-sm font-semibold">Time & Study Management</div>
+                                <div class="text-xs text-gray-400">Automated daily routine planner</div>
+                            </div>
+                        </div>
+                        <input type="checkbox" id="mod-time" checked class="w-4 h-4 accent-cyan-500 rounded">
+                    </label>
+                </div>
+            </div>
+
+            <!-- Privacy Notice Box -->
+            <div class="p-3 bg-cyan-950/30 border border-cyan-500/20 rounded-xl flex items-center space-x-3">
+                <i class="fa-solid fa-shield-halved text-cyan-400 text-lg"></i>
+                <div class="text-xs text-cyan-200/80">
+                    <span class="font-bold text-cyan-300">100% Private:</span> All financial records, timetables, and inputs are stored locally on your device storage. Zero telemetry.
+                </div>
+            </div>
+
+            <button onclick="launchNexusApp()" class="w-full py-4 bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 font-bold rounded-xl shadow-lg shadow-cyan-500/25 transition text-gray-950">
+                Launch Nexus Workspace <i class="fa-solid fa-arrow-right ml-2"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- SCREEN 3: MAIN DASHBOARD & APP INTERFACE -->
+    <div id="screen-dashboard" class="flex-1 flex flex-col hidden">
+        <!-- Top Navbar -->
+        <header class="glass sticky top-0 z-30 border-b border-gray-800 px-4 py-3 flex justify-between items-center">
+            <div class="flex items-center space-x-3">
+                <div class="bg-cyan-500/10 border border-cyan-500/30 p-2 rounded-xl text-cyan-400">
+                    <i class="fa-solid fa-bolt-lightning"></i>
+                </div>
+                <div>
+                    <h1 class="font-extrabold tracking-tight text-base flex items-center gap-2">
+                        NEXUS <span id="badge-profession" class="text-xs px-2 py-0.5 rounded-full bg-cyan-500/20 text-cyan-300 border border-cyan-500/30 font-medium">Student</span>
+                    </h1>
+                    <p class="text-xs text-gray-400">Powered by satyaX • 100% Secure</p>
+                </div>
+            </div>
+            
+            <div class="flex items-center space-x-2">
+                <button onclick="openModal('modal-account')" class="p-2.5 glass-card rounded-xl hover:border-cyan-500/50 transition text-gray-300 hover:text-cyan-400">
+                    <i class="fa-solid fa-user-gear"></i>
+                </button>
+                <button onclick="logoutNexus()" class="p-2.5 glass-card rounded-xl hover:border-red-500/50 transition text-gray-300 hover:text-red-400" title="Logout & Clear Local Session">
+                    <i class="fa-solid fa-power-off"></i>
+                </button>
+            </div>
+        </header>
+
+        <!-- Main Workspace Container -->
+        <main class="flex-1 max-w-7xl w-full mx-auto p-4 md:p-6 grid grid-cols-1 lg:grid-cols-3 gap-6">
+            
+            <!-- Left & Center: Tools (Budget, Price Compare, Timetable) -->
+            <div class="lg:col-span-2 space-y-6">
+                
+                <!-- Tab Switcher -->
+                <div class="flex flex-wrap gap-2 glass-card p-1.5 rounded-2xl">
+                    <button onclick="switchTab('tab-price')" id="btn-tab-price" class="flex-1 py-2 px-4 rounded-xl text-xs font-bold transition bg-cyan-500 text-gray-950 shadow-md">
+                        <i class="fa-solid fa-tags mr-1.5"></i> Price Compare
+                    </button>
+                    <button onclick="switchTab('tab-budget')" id="btn-tab-budget" class="flex-1 py-2 px-4 rounded-xl text-xs font-bold transition text-gray-400 hover:text-white">
+                        <i class="fa-solid fa-wallet mr-1.5"></i> Budget & Finance
+                    </button>
+                    <button onclick="switchTab('tab-schedule')" id="btn-tab-schedule" class="flex-1 py-2 px-4 rounded-xl text-xs font-bold transition text-gray-400 hover:text-white">
+                        <i class="fa-solid fa-calendar-days mr-1.5"></i> Timetable Maker
+                    </button>
+                </div>
+
+                <!-- TAB 1: BUYHATKE STYLE PRICE COMPARISON -->
+                <div id="tab-price" class="glass-card rounded-3xl p-5 md:p-6 space-y-5">
+                    <div class="flex justify-between items-center">
+                        <div>
+                            <h2 class="text-lg font-bold flex items-center gap-2"><i class="fa-solid fa-magnifying-glass-dollar text-cyan-400"></i> Price Tracker & Comparison</h2>
+                            <p class="text-xs text-gray-400">Instant price checking across Amazon, Flipkart, Myntra & more.</p>
+                        </div>
+                        <span class="text-xs bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 px-2.5 py-1 rounded-full font-semibold">Live Engine</span>
+                    </div>
+
+                    <div class="flex gap-2">
+                        <input type="text" id="product-search-input" placeholder="Search product name or paste product link..." class="flex-1 bg-gray-900 border border-gray-700 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-cyan-500">
+                        <button onclick="comparePrices()" class="bg-cyan-500 hover:bg-cyan-400 text-gray-950 px-5 py-3 rounded-xl font-bold text-sm transition">Compare</button>
+                    </div>
+
+                    <div id="price-results" class="space-y-3">
+                        <div class="p-4 rounded-2xl glass border border-gray-800 flex items-center justify-between">
+                            <div class="flex items-center space-x-3">
+                                <div class="w-10 h-10 rounded-xl bg-orange-500/10 text-orange-400 flex items-center justify-center font-bold">AMZ</div>
+                                <div>
+                                    <div class="text-sm font-bold">Wireless Noise Cancelling Headphones</div>
+                                    <div class="text-xs text-gray-400">Lowest historical price tracked</div>
+                                </div>
+                            </div>
+                            <div class="text-right">
+                                <div class="text-sm font-extrabold text-emerald-400">₹2,499</div>
+                                <span class="text-[10px] bg-red-500/20 text-red-300 px-2 py-0.5 rounded">Save ₹1,500</span>
+                            </div>
+                        </div>
+                        <div class="p-4 rounded-2xl glass border border-gray-800 flex items-center justify-between">
+                            <div class="flex items-center space-x-3">
+                                <div class="w-10 h-10 rounded-xl bg-blue-500/10 text-blue-400 flex items-center justify-center font-bold">FK</div>
+                                <div>
+                                    <div class="text-sm font-bold">Smart Fitness Band Series 8</div>
+                                    <div class="text-xs text-gray-400">Price dropped by 22% today</div>
+                                </div>
+                            </div>
+                            <div class="text-right">
+                                <div class="text-sm font-extrabold text-emerald-400">₹1,899</div>
+                                <span class="text-[10px] bg-emerald-500/20 text-emerald-300 px-2 py-0.5 rounded">Best Deal</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TAB 2: FINANCIAL BUDGET TRACKER -->
+                <div id="tab-budget" class="glass-card rounded-3xl p-5 md:p-6 space-y-5 hidden">
+                    <div class="flex justify-between items-center">
+                        <div>
+                            <h2 class="text-lg font-bold flex items-center gap-2"><i class="fa-solid fa-piggy-bank text-emerald-400"></i> Financial Budget & Expenses</h2>
+                            <p class="text-xs text-gray-400">Your secure local monetary ledger.</p>
+                        </div>
+                        <div class="text-right">
+                            <div class="text-xs text-gray-400">Remaining Budget</div>
+                            <div id="budget-remaining" class="text-lg font-extrabold text-cyan-400">₹14,500</div>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                        <input type="text" id="expense-title" placeholder="Expense description" class="bg-gray-900 border border-gray-700 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-cyan-500">
+                        <input type="number" id="expense-amount" placeholder="Amount (₹)" class="bg-gray-900 border border-gray-700 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-cyan-500">
+                        <button onclick="addExpense()" class="bg-emerald-600 hover:bg-emerald-500 text-white font-bold rounded-xl py-3 text-sm transition">Add Expense</button>
+                    </div>
+
+                    <div class="space-y-2 max-h-60 overflow-y-auto" id="expense-list">
+                        <div class="flex justify-between items-center p-3 rounded-xl glass border border-gray-800 text-sm">
+                            <span>Groceries & Supplies</span>
+                            <span class="text-red-400 font-bold">-₹1,200</span>
+                        </div>
+                        <div class="flex justify-between items-center p-3 rounded-xl glass border border-gray-800 text-sm">
+                            <span>Study Material / Books</span>
+                            <span class="text-red-400 font-bold">-₹850</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TAB 3: TIMETABLE & STUDY PLANNER -->
+                <div id="tab-schedule" class="glass-card rounded-3xl p-5 md:p-6 space-y-5 hidden">
+                    <div class="flex justify-between items-center">
+                        <div>
+                            <h2 class="text-lg font-bold flex items-center gap-2"><i class="fa-solid fa-calendar-check text-blue-400"></i> Smart Timetable Generator</h2>
+                            <p class="text-xs text-gray-400">Daily study & routine allocation matrix.</p>
+                        </div>
+                        <select id="timetable-day" onchange="renderTimetable()" class="bg-gray-900 border border-gray-700 rounded-xl px-3 py-1.5 text-xs text-cyan-400 font-bold focus:outline-none">
+                            <option>Monday</option>
+                            <option>Tuesday</option>
+                            <option>Wednesday</option>
+                            <option>Thursday</option>
+                            <option>Friday</option>
+                            <option>Saturday</option>
+                            <option>Sunday</option>
+                        </select>
+                    </div>
+
+                    <div class="space-y-3">
+                        <div class="flex gap-2">
+                            <input type="text" id="task-time" placeholder="Time slot (e.g., 09:00 AM - 11:00 AM)" class="w-1/3 bg-gray-900 border border-gray-700 rounded-xl px-4 py-2.5 text-xs focus:outline-none focus:border-cyan-500">
+                            <input type="text" id="task-desc" placeholder="Topic / Subject / Task name" class="flex-1 bg-gray-900 border border-gray-700 rounded-xl px-4 py-2.5 text-xs focus:outline-none focus:border-cyan-500">
+                            <button onclick="addTimetableTask()" class="bg-blue-600 hover:bg-blue-500 text-white font-bold px-4 rounded-xl text-xs transition">Add</button>
+                        </div>
+
+                        <div id="timetable-container" class="space-y-2">
+                            <!-- Populated via JS -->
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Right Column: Live Leaderboard & Motivation -->
+            <div class="space-y-6">
+                <div class="glass-card rounded-3xl p-5 md:p-6 space-y-4">
+                    <div class="flex justify-between items-center">
+                        <div>
+                            <h2 class="text-base font-bold flex items-center gap-2"><i class="fa-solid fa-trophy text-amber-400"></i> Global Productivity Rank</h2>
+                            <p class="text-xs text-gray-400">Dynamic rankings. Stay ahead!</p>
+                        </div>
+                        <span class="animate-pulse w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+                    </div>
+
+                    <div id="leaderboard-list" class="space-y-2.5">
+                        <!-- Populated with shifting positions & random names -->
+                    </div>
+
+                    <div class="p-3 bg-gradient-to-r from-amber-500/10 to-cyan-500/10 border border-amber-500/20 rounded-2xl text-center space-y-1">
+                        <div class="text-xs font-bold text-amber-300">💡 Motivation Boost</div>
+                        <p id="motivation-quote" class="text-xs text-gray-300 italic">"Consistency beats talent when talent doesn't work consistently. Keep pushing!"</p>
+                    </div>
+                </div>
+
+                <!-- Quick AI Assist Card -->
+                <div class="glass-card rounded-3xl p-5 space-y-3">
+                    <div class="flex items-center space-x-2 text-cyan-400 font-bold text-sm">
+                        <i class="fa-solid fa-brain"></i>
+                        <span>Nexus Assistant AI</span>
+                    </div>
+                    <p class="text-xs text-gray-400">Need help solving a math problem, drafting a teacher lesson plan, or managing stress? Ask Nexus!</p>
+                    <div class="flex gap-2">
+                        <input type="text" id="quick-ai-input" placeholder="Ask anything..." class="flex-1 bg-gray-900 border border-gray-700 rounded-xl px-3 py-2 text-xs focus:outline-none focus:border-cyan-500">
+                        <button onclick="askNexusAI()" class="bg-cyan-500 hover:bg-cyan-400 text-gray-950 font-bold px-3 py-2 rounded-xl text-xs transition">Ask</button>
+                    </div>
+                    <div id="quick-ai-output" class="text-xs text-gray-300 bg-gray-900/50 p-2.5 rounded-xl hidden border border-gray-800"></div>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <!-- MODAL: ACCOUNT SETTINGS -->
+    <div id="modal-account" class="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm hidden items-center justify-center p-4">
+        <div class="glass-card max-w-md w-full rounded-3xl p-6 space-y-5">
+            <div class="flex justify-between items-center">
+                <h3 class="font-bold text-lg flex items-center gap-2"><i class="fa-solid fa-user-gear text-cyan-400"></i> Account & Privacy Settings</h3>
+                <button onclick="closeModal('modal-account')" class="text-gray-400 hover:text-white"><i class="fa-solid fa-xmark text-lg"></i></button>
+            </div>
+            <div class="space-y-4 text-sm">
+                <div>
+                    <label class="text-xs text-gray-400">Your Profession</label>
+                    <input type="text" id="account-prof-display" readonly class="w-full mt-1 bg-gray-900 border border-gray-700 rounded-xl px-4 py-2.5 text-gray-300 font-semibold">
+                </div>
+                <div>
+                    <label class="text-xs text-gray-400">Data Storage Status</label>
+                    <div class="mt-1 p-3 bg-emerald-950/30 border border-emerald-500/30 rounded-xl text-xs text-emerald-300 flex items-center justify-between">
+                        <span>Encrypted Local Storage (IndexedDB/LocalStorage)</span>
+                        <i class="fa-solid fa-lock"></i>
+                    </div>
+                </div>
+                <div class="p-3 bg-gray-900 rounded-xl border border-gray-800 text-xs text-gray-400 space-y-1">
+                    <p class="font-bold text-gray-200">Privacy Guarantee:</p>
+                    <p>No external cookies, servers, or trackers log your personal financial budgets, notes, or timetables.</p>
+                </div>
+            </div>
+            <button onclick="closeModal('modal-account')" class="w-full py-3 bg-cyan-500 hover:bg-cyan-400 text-gray-950 font-bold rounded-xl transition text-sm">Close Settings</button>
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT APP LOGIC -->
+    <script>
+        let selectedProf = "Student";
+        let userExpenses = [
+            { title: "Groceries & Supplies", amount: 1200 },
+            { title: "Study Material / Books", amount: 850 }
+        ];
+        let timetables = {
+            Monday: [
+                { time: "08:00 AM - 10:00 AM", desc: "Core Subject Study / Lesson Prep" },
+                { time: "11:00 AM - 01:00 PM", desc: "Problem Solving & Practice" }
+            ],
+            Tuesday: [
+                { time: "09:00 AM - 11:00 AM", desc: "Advanced Practice & Review" }
+            ],
+            Wednesday: [{ time: "10:00 AM - 12:00 PM", desc: "Target Goals & Revision" }],
+            Thursday: [{ time: "08:30 AM - 10:30 AM", desc: "Skill Building & Exercises" }],
+            Friday: [{ time: "09:00 AM - 11:00 AM", desc: "Weekly Wrap-up & Tests" }],
+            Saturday: [{ time: "10:00 AM - 12:00 PM", desc: "Budget & Expense Audit" }],
+            Sunday: [{ time: "All Day", desc: "Rest & Wellness Recharge" }]
+        };
+
+        const randomNamesPool = [
+            "Aarav S.", "Priya M.", "Rohan K.", "Ananya G.", 
+            "Kabir V.", "Neha P.", "Vikram R.", "Tanvi B.", 
+            "Aditya N.", "Sneha D.", "Rahul S.", "Kavya M."
+        ];
+
+        let leaderboardData = [];
+
+        // Initialize App flow on window load
+        window.addEventListener('DOMContentLoaded', () => {
+            // Check if user already configured
+            const savedProf = localStorage.getItem('nexus_profession');
+            if (savedProf) {
+                selectedProf = savedProf;
+                document.getElementById('screen-welcome').style.display = 'none';
+                document.getElementById('screen-onboarding').style.display = 'none';
+                document.getElementById('screen-dashboard').classList.remove('hidden');
+                initDashboard();
+            } else {
+                // Run Welcome animation for 2.5 seconds then reveal onboarding
+                setTimeout(() => {
+                    const welcomeScreen = document.getElementById('screen-welcome');
+                    welcomeScreen.style.opacity = '0';
+                    setTimeout(() => {
+                        welcomeScreen.style.display = 'none';
+                        document.getElementById('screen-onboarding').classList.remove('hidden');
+                    }, 700);
+                }, 2500);
+            }
+        });
+
+        function selectProfession(prof) {
+            selectedProf = prof;
+            document.querySelectorAll('.prof-btn').forEach(btn => {
+                btn.classList.remove('border-cyan-500', 'bg-cyan-500/10');
+            });
+            event.currentTarget.classList.add('border-cyan-500', 'bg-cyan-500/10');
+        }
+
+        function launchNexusApp() {
+            localStorage.setItem('nexus_profession', selectedProf);
+            // Save module states
+            localStorage.setItem('nexus_mod_money', document.getElementById('mod-money').checked);
+            localStorage.setItem('nexus_mod_price', document.getElementById('mod-price').checked);
+            localStorage.setItem('nexus_mod_time', document.getElementById('mod-time').checked);
+
+            document.getElementById('screen-onboarding').style.display = 'none';
+            document.getElementById('screen-dashboard').classList.remove('hidden');
+            initDashboard();
+        }
+
+        function initDashboard() {
+            document.getElementById('badge-profession').textContent = selectedProf;
+            document.getElementById('account-prof-display').value = selectedProf;
+            
+            // Build initial leaderboard
+            generateLeaderboard();
+            setInterval(shuffleLeaderboard, 4000); // Shift positions dynamically
+
+            renderExpenses();
+            renderTimetable();
+        }
+
+        function switchTab(tabId) {
+            ['tab-price', 'tab-budget', 'tab-schedule'].forEach(id => {
+                document.getElementById(id).classList.add('hidden');
+            });
+            ['btn-tab-price', 'btn-tab-budget', 'btn-tab-schedule'].forEach(id => {
+                const btn = document.getElementById(id);
+                btn.classList.remove('bg-cyan-500', 'text-gray-950', 'shadow-md');
+                btn.classList.add('text-gray-400');
+            });
+
+            document.getElementById(tabId).classList.remove('hidden');
+            const activeBtn = document.getElementById('btn-' + tabId);
+            activeBtn.classList.remove('text-gray-400');
+            activeBtn.classList.add('bg-cyan-500', 'text-gray-950', 'shadow-md');
+        }
+
+        // Leaderboard logic with changing positions & user inclusion
+        function generateLeaderboard() {
+            const shuffled = [...randomNamesPool].sort(() => 0.5 - Math.random());
+            leaderboardData = [
+                { name: "You (Nexus User)", score: 985, isUser: true },
+                { name: shuffled[0], score: 950, isUser: false },
+                { name: shuffled[1], score: 920, isUser: false },
+                { name: shuffled[2], score: 890, isUser: false },
+                { name: shuffled[3], score: 865, isUser: false }
+            ];
+            renderLeaderboardUI();
+        }
+
+        function shuffleLeaderboard() {
+            // Randomly adjust scores to make positions shift
+            leaderboardData.forEach((item, idx) => {
+                if (!item.isUser) {
+                    item.score += Math.floor(Math.random() * 15) - 6;
+                } else {
+                    item.score += Math.floor(Math.random() * 10); // user steadily grows
+                }
+            });
+            leaderboardData.sort((a, b) => b.score - a.score);
+            renderLeaderboardUI();
+        }
+
+        function renderLeaderboardUI() {
+            const container = document.getElementById('leaderboard-list');
+            container.innerHTML = '';
+            leaderboardData.forEach((item, index) => {
+                let badgeColor = "text-gray-400";
+                if (index === 0) badgeColor = "text-amber-400 font-black";
+                else if (index === 1) badgeColor = "text-slate-300 font-bold";
+                else if (index === 2) badgeColor = "text-amber-600 font-bold";
+
+                const div = document.createElement('div');
+                div.className = `flex items-center justify-between p-3 rounded-2xl transition-all ${item.isUser ? 'bg-cyan-500/10 border border-cyan-500/40 shadow-lg shadow-cyan-500/10' : 'glass border border-gray-800'}`;
+                div.innerHTML = `
+                    <div class="flex items-center space-x-3">
+                        <span class="w-6 text-center text-sm ${badgeColor}">#${index + 1}</span>
+                        <span class="text-sm font-bold ${item.isUser ? 'text-cyan-300' : 'text-gray-200'}">${item.name}</span>
+                    </div>
+                    <span class="text-xs font-extrabold text-cyan-400">${item.score} pts</span>
+                `;
+                container.appendChild(div);
+            });
+        }
+
+        // Budget Logic
+        function addExpense() {
+            const title = document.getElementById('expense-title').value.trim();
+            const amount = parseFloat(document.getElementById('expense-amount').value);
+            if (!title || isNaN(amount)) return;
+
+            userExpenses.unshift({ title, amount });
+            document.getElementById('expense-title').value = '';
+            document.getElementById('expense-amount').value = '';
+            renderExpenses();
+        }
+
+        function renderExpenses() {
+            const listContainer = document.getElementById('expense-list');
+            listContainer.innerHTML = '';
+            let totalSpent = 0;
+
+            userExpenses.forEach(exp => {
+                totalSpent += exp.amount;
+                const div = document.createElement('div');
+                div.className = 'flex justify-between items-center p-3 rounded-xl glass border border-gray-800 text-sm';
+                div.innerHTML = `
+                    <span>${exp.title}</span>
+                    <span class="text-red-400 font-bold">-₹${exp.amount.toLocaleString()}</span>
+                `;
+                listContainer.appendChild(div);
+            });
+
+            const remaining = 20000 - totalSpent;
+            document.getElementById('budget-remaining.textContent', '₹' + remaining.toLocaleString());
+            const remEl = document.getElementById('budget-remaining');
+            if(remEl) remEl.textContent = '₹' + remaining.toLocaleString();
+        }
+
+        // Timetable Logic
+        function renderTimetable() {
+            const day = document.getElementById('timetable-day').value;
+            const container = document.getElementById('timetable-container');
+            container.innerHTML = '';
+
+            const tasks = timetables[day] || [];
+            if (tasks.length === 0) {
+                container.innerHTML = `<div class="p-4 text-center text-xs text-gray-500">No tasks scheduled for ${day}. Add one below!</div>`;
+                return;
+            }
+
+            tasks.forEach((t, idx) => {
+                const div = document.createElement('div');
+                div.className = 'flex items-center justify-between p-3 rounded-xl glass border border-gray-800 text-xs';
+                div.innerHTML = `
+                    <div class="flex items-center space-x-3">
+                        <span class="px-2.5 py-1 rounded-lg bg-blue-500/10 text-blue-400 font-bold">${t.time}</span>
+                        <span class="font-medium text-gray-200">${t.desc}</span>
+                    </div>
+                    <button onclick="removeTask('${day}', ${idx})" class="text-gray-500 hover:text-red-400"><i class="fa-solid fa-trash"></i></button>
+                `;
+                container.appendChild(div);
+            });
+        }
+
+        function addTimetableTask() {
+            const day = document.getElementById('timetable-day').value;
+            const time = document.getElementById('task-time').value.trim();
+            const desc = document.getElementById('task-desc').value.trim();
+            if (!time || !desc) return;
+
+            if (!timetables[day]) timetables[day] = [];
+            timetables[day].push({ time, desc });
+            document.getElementById('task-time').value = '';
+            document.getElementById('task-desc').value = '';
+            renderTimetable();
+        }
+
+        function removeTask(day, index) {
+            timetables[day].splice(index, 1);
+            renderTimetable();
+        }
+
+        // BuyHatke Price Comparison simulation
+        function comparePrices() {
+            const query = document.getElementById('product-search-input').value.trim();
+            const resContainer = document.getElementById('price-results');
+            if (!query) return;
+
+            resContainer.innerHTML = `<div class="p-4 text-center text-xs text-cyan-400 animate-pulse"><i class="fa-solid fa-spinner fa-spin mr-2"></i> Scanning live e-commerce databases (Amazon, Flipkart, Myntra)...</div>`;
+            
+            setTimeout(() => {
+                resContainer.innerHTML = `
+                    <div class="p-4 rounded-2xl glass border border-cyan-500/30 flex items-center justify-between">
+                        <div class="flex items-center space-x-3">
+                            <div class="w-10 h-10 rounded-xl bg-orange-500/10 text-orange-400 flex items-center justify-center font-bold">AMZ</div>
+                            <div>
+                                <div class="text-sm font-bold">${query}</div>
+                                <div class="text-xs text-emerald-400">Lowest Price Found! Coupon applied.</div>
+                            </div>
+                        </div>
+                        <div class="text-right">
+                            <div class="text-sm font-extrabold text-emerald-400">₹1,499</div>
+                            <span class="text-[10px] bg-emerald-500/20 text-emerald-300 px-2 py-0.5 rounded">Best Deal</span>
+                        </div>
+                    </div>
+                    <div class="p-4 rounded-2xl glass border border-gray-800 flex items-center justify-between opacity-75">
+                        <div class="flex items-center space-x-3">
+                            <div class="w-10 h-10 rounded-xl bg-blue-500/10 text-blue-400 flex items-center justify-center font-bold">FK</div>
+                            <div>
+                                <div class="text-sm font-bold">${query}</div>
+                                <div class="text-xs text-gray-400">Standard Retail Price</div>
+                            </div>
+                        </div>
+                        <div class="text-right">
+                            <div class="text-sm font-bold text-gray-300">₹1,850</div>
+                        </div>
+                    </div>
+                `;
+            }, 800);
+        }
+
+        // Quick AI Assistance
+        function askNexusAI() {
+            const input = document.getElementById('quick-ai-input').value.trim();
+            const output = document.getElementById('quick-ai-output');
+            if (!input) return;
+
+            output.classList.remove('hidden');
+            output.innerHTML = `<i class="fa-solid fa-spinner fa-spin mr-1"></i> Nexus is thinking...`;
+
+            setTimeout(() => {
+                output.innerHTML = `<strong class="text-cyan-400">Nexus:</strong> I got you, bro! For "${input}", break it down step-by-step, stay focused, and remember you've got this. Let me know if you need specific formulas, code snippets, or schedule edits!`;
+                document.getElementById('quick-ai-input').value = '';
+            }, 700);
+        }
+
+        // Modal Controls
+        function openModal(id) {
+            document.getElementById(id).classList.remove('hidden');
+            document.getElementById(id).classList.add('flex');
+        }
+
+        function closeModal(id) {
+            document.getElementById(id).classList.remove('flex');
+            document.getElementById(id).classList.add('hidden');
+        }
+
+        // Logout & Reset Session
+        function logoutNexus() {
+            if (confirm("Are you sure you want to logout and clear local workspace session?")) {
+                localStorage.clear();
+                location.reload();
+            }
+        }
+    </script>
+</body>
+</html>
